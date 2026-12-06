@@ -1,0 +1,24 @@
+# Local development and generated evidence
+/.claude/
+/.t0
+/dist/
+/shots/
+/reference/
+/skills-lock.json
+/DECISIONS.md
+/REFERENCE-MATCH.md
+/trailer.mp4
+/trailer-preview.gif
+node_modules/
+
+# Temporary and machine-specific files
+.DS_Store
+.env
+.env.*
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*~

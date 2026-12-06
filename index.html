@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#241e30">
+  <meta name="description" content="A Christmas cookie adventure through snow, steam and a Nutcracker's hall.">
+  <title>Gingerbread Nights</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="game">
+    <h1 class="offscreen">Gingerbread Nights</h1>
+    <canvas id="screen" width="180" height="180" tabindex="0" aria-label="Gingerbread Nights game" aria-describedby="keys">
+      This game needs a browser with WebGL2.
+    </canvas>
+    <p id="keys" class="offscreen">Enter or Space starts or restarts. Move with the arrow keys or A and D. Jump with Space, W or Up. Use your staff with J or X, throw gumdrops with K or C, and mute with M.</p>
+    <p id="status" class="offscreen" role="status" aria-live="polite">Loading Gingerbread Nights.</p>
+    <p id="error" role="alert" hidden></p>
+  </main>
+  <script type="module" src="./main.mjs"></script>
+</body>
+</html>

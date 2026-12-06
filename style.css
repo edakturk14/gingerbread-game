@@ -1,0 +1,35 @@
+:root {
+  color-scheme: dark;
+  color: #fff0d0;
+  background: #241e30;
+  font-family: ui-monospace, Menlo, monospace;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #46313a, #241e30 74%);
+}
+
+#game { display: grid; place-items: center; }
+
+#screen {
+  display: block;
+  width: 180px;
+  height: 180px;
+  image-rendering: pixelated;
+  background: #28283e;
+}
+#screen[hidden] { display: none; }
+
+@media (min-width: 360px) and (min-height: 360px) { #screen { width: 360px; height: 360px; } }
+@media (min-width: 540px) and (min-height: 540px) { #screen { width: 540px; height: 540px; } }
+@media (min-width: 720px) and (min-height: 720px) { #screen { width: 720px; height: 720px; } }
+@media (max-width: 179px), (max-height: 179px) { #screen { width: min(100vw, 100svh); height: auto; } }
+
+#screen:focus { outline: none; }
+#screen:focus-visible { outline: 2px solid #d8a594; outline-offset: 3px; }
+.offscreen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#error { max-width: 42ch; padding: 1rem; text-align: center; }
