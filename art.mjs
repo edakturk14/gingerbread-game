@@ -85,8 +85,8 @@ export function environment(area, areas) {
     },
     fgLight:.32, litClamp:.98, emissiveGain:.78,
     lights:{k:2.8, falloff:.54, levels:0, budget:10, arrive:0, breath:0, normal:.38, shadowMin:.34, wobble:.21, dither:.012},
-    bloom:{threshold:1.13,knee:.31,intensity:.40,radius:3,halo:0,land:.60,landGain:1.85,glow:{gain:.34,radius:4,points:false}},
-    grade:{exposure:1.08,saturation:.95,shoulder:.74,dither:.018},
+    bloom:{threshold:1.09,knee:.42,intensity:.47,radius:4,halo:0,land:.68,landGain:2.0,glow:{gain:.42,radius:5,points:false}},
+    grade:{exposure:1.09,saturation:.97,shoulder:.76,dither:.018},
   };
 }
 
@@ -146,7 +146,7 @@ function candyColumn(p,x,y,h,w,z,hall=true) {
     },light:{receive:.65}});
 }
 
-function ceiling(p,span) {
+function ceiling(p,span,props) {
   brush(p,.657,{ny:.16}).rect(0,0,p.w,24,0x473840);
   brush(p,.654,{ny:-.29}).rect(0,12,p.w,2,0xcda682).rect(0,23,p.w,2,0x6b5355);
   for(let x=0;x<p.w;x+=span){
@@ -160,6 +160,7 @@ function ceiling(p,span) {
     for(let j=3,k=0;j<span;j+=5,k++){
       const yy=y+sag(j)+1;
       brush(p,.641,{emis:75}).rect(x+j,yy,1+(k%4===1),2,bulbs[k%5]);
+      if(k%3===0)props?.twinkles.push({x:x+j,y:yy,p:.75,seed:x*3+k*7});
     }
   }
 }
@@ -206,10 +207,10 @@ function room(ctx,width,props,hall,entry=false) {
       brush(near,.655,{ny:-.56}).rect(lx-4,ly+2,9,1,0x704654);
       brush(near,.650,{emis:60}).poly([[lx,ly-4],[lx+4,ly+2],[lx-3,ly+2]],0xffd890);
       const wx=Math.round((lx-22.5)/.75);
-      if(wx>=0&&wx<width)props.lamps.push({x:wx,y:ly+6,radius:27,color:GOLD,intensity:.23,kind:'point',soft:true,aspect:.84,gi:0,name:'gallery pendant'});
+      if(wx>=0&&wx<width)props.lamps.push({x:wx,y:ly+6,radius:29,color:GOLD,intensity:.27,kind:'point',soft:true,aspect:.84,gi:0,name:'gallery pendant'});
     }
   }
-  ceiling(near,span);
+  ceiling(near,span,props);
   // A low sill anchors the wall; it leaves actor-height space without dark plates.
   brush(play,.51,{ny:-.24}).rect(0,FLOOR-3,width,2,hall?0x9c6158:0x985b50);
 }
@@ -254,10 +255,12 @@ function tree(p,x,y,h,r,props,worldX) {
       brush(p,z-i*.004-.018,{emis:bright?83:34,nx:-.23,ny:-.28}).rect(x+dx,yy,bright?2:1,1,tint);
       if(j%3===0) props.twinkles.push({x:x+dx,y:yy,p:1,seed:i*21+j});
     }
-    for(let j=0;j<Math.floor(w*.16);j++){
+    for(let j=0;j<Math.floor(w*.22);j++){
       const dx=Math.round((hash(i*31+j,64)-.5)*w*.90);
       const yy=Math.round(sy-3-hash(i*31+j,65)*7);
-      brush(p,z-i*.004-.018,{emis:58}).rect(x+dx,yy,1,1,0xfff6e3);
+      const warm=j%3===0;
+      brush(p,z-i*.004-.018,{emis:warm?64:52}).rect(x+dx,yy,1,1,warm?0xffd9a0:0xfff6e3);
+      if(j%4===1)props.twinkles.push({x:x+dx,y:yy,p:1,seed:i*31+j});
     }
   }
   const outline=[[x,star-7],[x+2,star-2],[x+7,star-1],[x+4,star+2],[x+4,star+6],
@@ -268,8 +271,8 @@ function tree(p,x,y,h,r,props,worldX) {
   gift(p,Math.round(x-r*.30),y+5,12,8,3,.482,0x548173,0xe2c08e);
   gift(p,Math.round(x+r*.25),y+4,14,12,3,.487,0xb76e58,0xf4cb86);
   gift(p,Math.round(x+r*.65),y+2,11,8,3,.485,0x975d77,0xd8ac7c);
-  props.lamps.push({x:worldX,y:y-42,radius:58,color:GOLD,intensity:.43,kind:'point',soft:true,aspect:.8,gi:0,name:'tree candlelight'});
-  props.lamps.push({x:worldX,y:y-8,radius:48,color:AMBER,intensity:.47,kind:'point',soft:true,aspect:.44,gi:0,name:'star floor glow'});
+  props.lamps.push({x:worldX,y:y-42,radius:60,color:GOLD,intensity:.48,kind:'point',soft:true,aspect:.8,gi:0,name:'tree candlelight'});
+  props.lamps.push({x:worldX,y:y-8,radius:50,color:AMBER,intensity:.52,kind:'point',soft:true,aspect:.44,gi:0,name:'star floor glow'});
 }
 
 function hall(ctx,width,props,frame) {

@@ -76,16 +76,20 @@ function slash(b,x,y,f,t) {
   if(step>=2&&step<=5){
     b.rect(ox+f*3,oy-3,2,1,0xffcfad);
     b.rect(ox+f*5,oy+1,1,1,0xffedce);
+    b.rect(ox+f*4,oy-5,1,1,0xfff2c8);
+    b.rect(ox+f*7,oy-1,1,1,0xffd9a0);
   }
 }
 
 export function ginger(b,p,t,win=false) {
   const x=round(p.x+p.w/2), y=round(p.y+p.h), f=p.face||1;
   const hurt=p.hurt>0, swing=p.attack>0, throwing=p.throwing>0, air=!p.grounded&&!win;
-  const pace=Math.abs(p.vx||0), gait=pace>5 && !air && !win ? phase(t,15)%6 : 0;
-  const dx=[0,2,4,0,-3,-4][gait], bob=(gait===1||gait===4?1:0)+(pace<5 && phase(t,3)%3===1?1:0);
+  const pace=Math.abs(p.vx||0), running=pace>5 && !air && !win;
+  const stride=running?Math.sin(t*Math.PI*5):0;
+  const dx=Math.round(stride*3.5), bob=running?Math.round(Math.abs(Math.cos(t*Math.PI*5))*1.4):(pace<5?Math.round((Math.sin(t*Math.PI*3)+1)*.4):0);
+  const stretch=air&&p.vy<-60?1:0, squash=air&&p.vy>150?1:0;
   const dip=hurt?1:0, jump=air?(p.vy<0?-1:1):0, hop=win&&phase(t,4)%4===0?2:0;
-  const core=y-9+bob+dip-hop, head=core-8, g1=air?f*3:dx*f, g2=-g1;
+  const core=y-9+bob+dip-hop+squash, head=core-8-stretch, g1=air?f*3:dx*f, g2=-g1;
   if(p.grounded||win)contact(b,x,y,8);
   const flashing=hurt&&phase(t,25)%2;
   const cook=flashing?0xf7bd84:TOAST, dark=flashing?0xdd8b58:CRUST;
@@ -270,7 +274,10 @@ function particles(r,frame) {
       b.style(STYLE.air).ellipse(x,y,2.2+3*(1-life),1.5+life,0,c);
     }else{
       b.rect(x,y,life>.48?2:1,life>.78?2:1,c);
-      if(p.kind==='spark'&&life>.5)b.rect(x-1,y,4,1,c).rect(x+1,y-1,1,3,CREAM);
+      if(p.kind==='spark'&&life>.5){
+        b.rect(x-1,y,4,1,c).rect(x+1,y-1,1,3,CREAM);
+        if(life>.74){b.rect(x-2,y-2,1,1,0xffe9b8).rect(x+3,y+2,1,1,0xffe9b8).rect(x+3,y-2,1,1,0xffe9b8).rect(x-2,y+2,1,1,0xffe9b8);}
+      }
     }
   }
 }
@@ -289,15 +296,15 @@ function shots(r,frame) {
 }
 
 function atmosphere(b,frame) {
-  const t=frame.time, cam=frame.camera, length=17;
+  const t=frame.time, cam=frame.camera, length=22;
   for(let i=0;i<length;i++){
     const n=i%3, px=n===0?.30:n===1?.72:1.04;
-    const step=phase(t,n===0?10:n===1?13:16);
-    const ax=hash(i,12)*216-step*.20-cam.x*px+wave(step*.021+i*.047,.53)*3;
-    const ay=hash(i,13)*195-step*.14;
+    const step=phase(t,n===0?7:n===1?10:13);
+    const ax=hash(i,12)*216-step*.14-cam.x*px+wave(step*.021+i*.047,.53)*4;
+    const ay=hash(i,13)*195-step*.09;
     const x=round(cam.x+mod(ax,216)-18), y=round(mod(ay,195)-7);
     if(y<37)continue;
-    const c=i%2?0xe59c69:0xb9868d;
+    const c=[0xeec98f,0xd8a08a,0xf3d9ac][i%3];
     b.style(n===2?STYLE.foreAir:STYLE.air).rect(x,y,n===0?1:2,n===2&&i%2?2:1,c);
     if(n===2&&i%5===2)b.rect(x-1,y+1,4,1,c).rect(x+1,y-1,1,4,c);
   }

@@ -1,4 +1,4 @@
-import { font, FONT_UI, FONT_BOLD, FONT_TINY } from './engine/pixelcore.js';
+import { font, FONT_BOLD, FONT_TINY } from './engine/pixelcore.js';
 import { SIZE, hash } from './art.mjs';
 
 const INK=0x2c1a2e, GOLD=0xf5c479;
@@ -24,7 +24,6 @@ function life(ui,x,y,full) {
 }
 
 function title(ui,alpha) {
-  label(ui,'GINGERBREAD NIGHTS',90,5,{f:FONT_UI,c:PAPER,a:alpha,align:'center'});
   label(ui,'ENTER PLAY  A/D MOVE  SPACE JUMP  J HIT K TOSS',90,164,
     {c:PAPER,a:alpha,align:'center',out:INK});
 }
